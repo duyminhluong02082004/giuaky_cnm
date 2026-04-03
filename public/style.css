@@ -1,0 +1,88 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #f5f5f5;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+form {
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  padding: 8px;
+  margin: 4px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table, th, td {
+  border: 1px solid #999;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+}
+
+img {
+  width: 90px;
+  height: 70px;
+  object-fit: cover;
+}
+
+a {
+  text-decoration: none;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: 1px solid #333;
+  background: #eee;
+  cursor: pointer;
+}
+
+.available {
+  color: green;
+  font-weight: bold;
+}
+
+.occupied {
+  color: orange;
+  font-weight: bold;
+}
+
+.maintenance {
+  color: red;
+  font-weight: bold;
+}
+
+.message {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.error {
+  color: red;
+}
+
+.success {
+  color: green;
+}

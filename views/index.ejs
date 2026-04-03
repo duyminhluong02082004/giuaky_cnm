@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Room Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Hotel Room Manager</h1>
+
+    <% if (error) { %>
+      <p class="message error"><%= error %></p>
+    <% } %>
+
+    <% if (success) { %>
+      <p class="message success"><%= success %></p>
+    <% } %>
+
+    <h2>Thêm phòng mới</h2>
+    <form action="/rooms" method="POST" enctype="multipart/form-data">
+      <div>
+        <input type="text" name="roomName" placeholder="Tên phòng" required>
+      </div>
+      <div>
+        <select name="roomType" required>
+          <option value="">-- Chọn loại phòng --</option>
+          <% roomTypes.forEach(type => { %>
+            <option value="<%= type %>"><%= type %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <input type="number" name="pricePerNight" placeholder="Giá theo đêm" required>
+      </div>
+      <div>
+        <input type="number" name="capacity" placeholder="Sức chứa" required>
+      </div>
+      <div>
+        <select name="status" required>
+          <option value="">-- Chọn trạng thái --</option>
+          <% roomStatuses.forEach(item => { %>
+            <option value="<%= item %>"><%= item %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <input type="file" name="image" accept="image/*" required>
+      </div>
+      <button type="submit" class="btn">Thêm phòng</button>
+    </form>
+
+    <h2>Tìm kiếm và lọc</h2>
+    <form action="/rooms" method="GET">
+      <input type="text" name="keyword" placeholder="Tìm theo tên phòng" value="<%= filters.keyword %>">
+
+      <select name="roomType">
+        <option value="">-- Lọc theo loại phòng --</option>
+        <% roomTypes.forEach(type => { %>
+          <option value="<%= type %>" <%= filters.roomType === type ? "selected" : "" %>>
+            <%= type %>
+          </option>
+        <% }) %>
+      </select>
+
+      <select name="status">
+        <option value="">-- Lọc theo trạng thái --</option>
+        <% roomStatuses.forEach(item => { %>
+          <option value="<%= item %>" <%= filters.status === item ? "selected" : "" %>>
+            <%= item %>
+          </option>
+        <% }) %>
+      </select>
+
+      <button type="submit" class="btn">Tìm / Lọc</button>
+      <a href="/rooms" class="btn">Reset</a>
+    </form>
+
+    <h2>Số phòng Available theo roomType</h2>
+    <p>Standard: <strong><%= statsAvailable.Standard || 0 %></strong></p>
+    <p>Deluxe: <strong><%= statsAvailable.Deluxe || 0 %></strong></p>
+    <p>Suite: <strong><%= statsAvailable.Suite || 0 %></strong></p>
+
+    <h2>Danh sách phòng</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Ảnh</th>
+          <th>Tên phòng</th>
+          <th>Loại phòng</th>
+          <th>Giá / đêm</th>
+          <th>Sức chứa</th>
+          <th>Trạng thái</th>
+          <th>Doanh thu 3 đêm</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (rooms.length === 0) { %>
+          <tr>
+            <td colspan="8">Không có dữ liệu</td>
+          </tr>
+        <% } %>
+
+        <% rooms.forEach(room => { %>
+          <tr>
+            <td>
+              <img src="<%= room.imageUrl %>" alt="<%= room.roomName %>">
+            </td>
+            <td><%= room.roomName %></td>
+            <td><%= room.roomType %></td>
+            <td><%= room.pricePerNight %></td>
+            <td><%= room.capacity %></td>
+            <td class="<%= room.status.toLowerCase() %>"><%= room.status %></td>
+            <td><%= room.revenue3Nights %></td>
+            <td>
+              <a href="/rooms/<%= room.roomId %>/edit" class="btn">Sửa</a>
+              <form action="/rooms/<%= room.roomId %>?_method=DELETE" method="POST" style="display:inline;">
+                <button type="submit" class="btn" onclick="return confirm('Xóa phòng này?')">Xóa</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

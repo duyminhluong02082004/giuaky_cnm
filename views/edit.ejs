@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cập nhật phòng</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Cập nhật phòng</h1>
+
+    <p><strong>Room ID:</strong> <%= room.roomId %></p>
+    <p><strong>Tên phòng:</strong> <%= room.roomName %></p>
+    <p><strong>Loại phòng:</strong> <%= room.roomType %></p>
+    <p><img src="<%= room.imageUrl %>" alt="<%= room.roomName %>"></p>
+
+    <form action="/rooms/<%= room.roomId %>?_method=PUT" method="POST" enctype="multipart/form-data">
+      <div>
+        <label>Giá theo đêm:</label>
+        <input type="number" name="pricePerNight" value="<%= room.pricePerNight %>" required>
+      </div>
+
+      <div>
+        <label>Sức chứa:</label>
+        <input type="number" name="capacity" value="<%= room.capacity %>" required>
+      </div>
+
+      <div>
+        <label>Trạng thái:</label>
+        <select name="status" required>
+          <% roomStatuses.forEach(item => { %>
+            <option value="<%= item %>" <%= room.status === item ? "selected" : "" %>>
+              <%= item %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div>
+        <label>Ảnh mới:</label>
+        <input type="file" name="image" accept="image/*">
+      </div>
+
+      <button type="submit" class="btn">Cập nhật</button>
+      <a href="/rooms" class="btn">Quay lại</a>
+    </form>
+  </div>
+</body>
+</html>
